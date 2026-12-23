@@ -1,5 +1,5 @@
 /* وقفة — service worker: التطبيق يشتغل من غير نت */
-const CACHE = 'waqfa-v1';
+const CACHE = 'waqfa-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -35,16 +35,13 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // صفحات: من الكاش الأول، وتحديث في الخلفية
+  // صفحات: النت الأول عشان التحديثات توصل، والكاش لو مفيش نت
   if (req.mode === 'navigate') {
     event.respondWith(
-      caches.match('./index.html').then(cached => {
-        const fresh = fetch(req).then(res => {
-          if (res && res.ok) caches.open(CACHE).then(c => c.put('./index.html', res.clone()));
-          return res;
-        }).catch(() => cached);
-        return cached || fresh;
-      })
+      fetch(req).then(res => {
+        if (res && res.ok) caches.open(CACHE).then(c => c.put('./index.html', res.clone()));
+        return res;
+      }).catch(() => caches.match('./index.html').then(cached => cached || caches.match('./')))
     );
     return;
   }

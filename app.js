@@ -34,6 +34,10 @@ const fmtClock = ms => {
   const s = total % 60;
   return [h, m, s].map(v => String(v).padStart(2, '0')).join(':');
 };
+const fmtDurNum = mins => (mins < 60
+  ? { num: String(Math.round(mins)), unit: 'دقيقة' }
+  : { num: fmtHours(mins), unit: 'ساعة' });
+
 const fmtDur = mins => {
   const m = Math.max(0, Math.round(mins));
   if (m < 60) return `${m} دقيقة`;
@@ -475,7 +479,9 @@ function renderDashboard() {
   $('#dash-body').hidden = !has;
   if (!has) return;
 
-  $('#kpi-hours').textContent = fmtHours(st.minutes);
+  const hKpi = fmtDurNum(st.minutes);
+  $('#kpi-hours').textContent = hKpi.num;
+  $('#kpi-hours-unit').textContent = hKpi.unit;
   $('#kpi-cost').textContent = fmtMoney(st.cost);
   if (st.topReason) {
     const r = REASON_BY_ID[st.topReason.id];
@@ -495,10 +501,11 @@ function renderDashboard() {
     const row = document.createElement('div');
     row.className = 'rank-row' + (m.minutes === 0 ? ' is-zero' : (i === 0 ? ' is-worst' : ''));
     const pct = m.cost > 0 ? clamp((m.cost / maxCost) * 100, 6, 100) : 0;
+    const hm = fmtDurNum(m.minutes);
     row.innerHTML = `
       <div class="rank-top">
         <span class="rank-name">${escapeHtml(m.name)}</span>
-        <span class="rank-val">${fmtHours(m.minutes)} <small>ساعة</small></span>
+        <span class="rank-val">${hm.num} <small>${hm.unit}</small></span>
       </div>
       <div class="rank-track"><div class="rank-fill" style="width:${pct}%"></div></div>
       <span class="rank-cost">${fmtMoney(m.cost)} جنيه · ${EN_NUM.format(m.rate)} جنيه/ساعة</span>`;
@@ -508,7 +515,8 @@ function renderDashboard() {
   // توزيع الأسباب
   const bar = $('#reason-bar'), legend = $('#reason-legend');
   bar.innerHTML = ''; legend.innerHTML = '';
-  $('#reasons-total').textContent = `${fmtHours(st.minutes)} ساعة`;
+  const hTot = fmtDurNum(st.minutes);
+  $('#reasons-total').textContent = `${hTot.num} ${hTot.unit}`;
   st.byReason.forEach(r => {
     const meta = REASON_BY_ID[r.id] || { label: r.id, color: '#8A93A3' };
     const seg = document.createElement('span');
@@ -552,7 +560,8 @@ function renderReport() {
   const prev = computeStats(now - 14 * 86400000, from);
 
   $('#report-range').textContent = `${AR_MONTH.format(new Date(from))} إلى ${AR_MONTH.format(new Date(now))}`;
-  $('#rep-hours').textContent = `${fmtHours(st.minutes)} ساعة`;
+  const hRep = fmtDurNum(st.minutes);
+  $('#rep-hours').textContent = `${hRep.num} ${hRep.unit}`;
   $('#rep-cost').textContent = `${fmtMoney(st.cost)} جنيه`;
   const topR = st.topReason ? REASON_BY_ID[st.topReason.id] : null;
   $('#rep-reason').textContent = topR ? `${topR.label} ${Math.round(st.topReason.pct)}%` : 'مفيش بيانات';
@@ -578,10 +587,13 @@ function renderReport() {
   if (st.minutes === 0) {
     lines.push('مفيش توقفات مسجلة الأسبوع ده.');
   } else {
-    lines.push(`التوقف: ${fmtHours(st.minutes)} ساعة`);
+    lines.push(`التوقف: ${hRep.num} ${hRep.unit}`);
     lines.push(`التكلفة التقديرية: ${fmtMoney(st.cost)} جنيه`);
     if (topR) lines.push(`أكبر سبب: ${topR.label} (${Math.round(st.topReason.pct)}%)`);
-    if (st.topMachine) lines.push(`أكتر ماكينة: ${st.topMachine.name} (${fmtHours(st.topMachine.minutes)} ساعة)`);
+    if (st.topMachine) {
+      const hm = fmtDurNum(st.topMachine.minutes);
+      lines.push(`أكتر ماكينة: ${st.topMachine.name} (${hm.num} ${hm.unit})`);
+    }
     lines.push(`عدد الوقفات: ${EN_NUM.format(st.count)}`);
   }
   lines.push('');
