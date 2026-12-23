@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>وقفة — تتبع توقفات الماكينات</title>
+<meta name="description" content="تطبيق بيسجّل توقفات الماكينات في الورشة: العامل بيدوس زرار، وصاحب الورشة بيشوف الساعات والتكلفة.">
+<meta name="theme-color" content="#0E1116">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/favicon.png" sizes="64x64">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="وقفة">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="./fonts/fonts.css">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.2h6L10.6 22 19.5 10.6h-6.1L13 2Z"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M15.6 3.4a5.6 5.6 0 0 0-6.9 6.9L3.4 15.6a1.9 1.9 0 0 0 0 2.7l2.3 2.3a1.9 1.9 0 0 0 2.7 0l5.3-5.3a5.6 5.6 0 0 0 6.9-6.9l-3.1 3.1-3.1-.8-.8-3.1 3.1-3.1Z"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 2.4 3.4 6.6v10.8L12 21.6l8.6-4.2V6.6L12 2.4Zm0 2.3 6 2.9-6 2.9-6-2.9 6-2.9Zm-6.6 5.4 5.4 2.6v6.6l-5.4-2.6V10.1Zm8 9.2v-6.6l5.4-2.6v6.6l-5.4 2.6Z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 3a4.3 4.3 0 1 0 0 8.6A4.3 4.3 0 0 0 12 3Zm0 10.6c-4 0-7.2 2.1-7.2 4.7v2.1h14.4v-2.1c0-2.6-3.2-4.7-7.2-4.7Z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9v2H4V6Zm13 0h3v2h-3V6Zm-3-2h2v6h-2V4ZM4 16h3v2H4v-2Zm7 0h9v2h-9v-2Zm-3-2h2v6H8v-6Z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Zm9 3.4c0 .5 0 1-.1 1.5l2 1.5-2 3.4-2.4-1a7.7 7.7 0 0 1-2.5 1.4l-.4 2.6h-3.9l-.4-2.6a7.7 7.7 0 0 1-2.5-1.4l-2.4 1-2-3.4 2-1.5a8.8 8.8 0 0 1 0-3l-2-1.5 2-3.4 2.4 1a7.7 7.7 0 0 1 2.5-1.4L11.6 2h3.9l.4 2.6c.9.3 1.7.8 2.5 1.4l2.4-1 2 3.4-2 1.5c.1.5.1 1 .1 1.5Z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16v2H2V2h2v18Zm3-2V9h3v9H7Zm5 0V5h3v13h-3Zm5 0v-6h3v6h-3Z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 2.8L17.2 8H14V4.8ZM8 12h8v2H8v-2Zm0 4h8v2H8v-2Z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 3a7 7 0 0 1 6.7 9.1l-9.8-9.8A7 7 0 0 1 12 5Zm-6.7 4.9 9.8 9.8A7 7 0 0 1 5.3 9.9Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m9.6 17.2-4.8-4.8 1.7-1.7 3.1 3.1 7.9-7.9 1.7 1.7-9.6 9.6Z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 2h9a2 2 0 0 1 2 2v11h-2V4H9V2Zm-4 4h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm0 2v12h9V8H5Z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.8 12.2l-.4.7.7 2.4-2.5-.7-.7.4A8 8 0 1 1 12 4Zm-3.1 3.6c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.2 3.8 2 .8 2.5.7 2.9.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3l-1.6-.8c-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.3.1-.4l.4-.5c.1-.2.1-.3.2-.5 0-.2 0-.3-.1-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.4Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M9 2h6l1 2h4v2H4V4h4l1-2Zm-3 6h12l-1 13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1L6 8Zm4 3v8h2v-8h-2Zm4 0v8h2v-8h-2Z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M10.3 5.7 11.7 7 7.4 11H21v2H7.4l4.3 4.3-1.4 1.4L3.6 12l6.7-6.3Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M11 3h2v10.2l3.3-3.3 1.4 1.4L12 17l-5.7-5.7 1.4-1.4L11 13.2V3ZM4 19h16v2H4v-2Z"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M11 17h2V6.8l3.3 3.3 1.4-1.4L12 3l-5.7 5.7 1.4 1.4L11 6.8V17ZM4 19h16v2H4v-2Z"/></symbol>
+    <symbol id="i-install" viewBox="0 0 24 24"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm0 2v16h10V4H7Zm3 13h4v1.5h-4V17Zm0-9h4v2h-4V8Z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===== أول تشغيل: إعداد الورشة ===== -->
+<section id="setup" class="screen" hidden>
+  <div class="setup-wrap">
+    <div class="brand">
+      <span class="brand-mark"><svg><use href="#i-stop"/></svg></span>
+      <div>
+        <h1 class="brand-name">وقفة</h1>
+        <p class="brand-sub">تتبع توقفات الماكينات</p>
+      </div>
+    </div>
+
+    <p class="setup-lead">دقيقتين إعداد وخلاص. الاسم والماكينات بس، وبعدها العامل بيدوس زرار واحد.</p>
+
+    <div class="field">
+      <label for="ws-name">اسم الورشة</label>
+      <input id="ws-name" type="text" inputmode="text" autocomplete="off" placeholder="ورشة النور للخراطة">
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <label>الماكينات</label>
+        <span class="hint">سعر الساعة بالجنيه</span>
+      </div>
+      <div id="setup-machines" class="machine-rows"></div>
+      <button id="setup-add" class="btn-ghost" type="button">
+        <svg><use href="#i-plus"/></svg> ماكينة كمان
+      </button>
+    </div>
+
+    <button id="setup-go" class="btn-amber btn-block" type="button">يلا نبدأ</button>
+    <p class="setup-foot">البيانات بتتخزن على الموبايل ده، والتطبيق بيشتغل من غير نت.</p>
+  </div>
+</section>
+
+<!-- ===== التطبيق ===== -->
+<div id="main" hidden>
+  <header class="topbar">
+    <div class="topbar-text">
+      <h2 id="tb-title">الورشة</h2>
+      <p id="tb-sub">شاشة العامل</p>
+    </div>
+    <div class="topbar-actions">
+      <span id="offline-pill" class="pill-offline" hidden>أوفلاين</span>
+      <button id="btn-settings" class="icon-btn" type="button" aria-label="الإعدادات">
+        <svg><use href="#i-gear"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="views">
+    <!-- شاشة العامل -->
+    <section id="view-operator" class="view">
+      <div id="op-idle">
+        <div id="machine-picker" class="picker" hidden>
+          <p class="picker-label">الماكينة</p>
+          <div id="machine-chips" class="chips"></div>
+        </div>
+
+        <button id="btn-stop" class="stop-btn" type="button">
+          <span class="stop-title">الماكينة وقفت</span>
+          <span class="stop-sub">دوس واختار السبب</span>
+        </button>
+        <p class="op-hint">التوقيت بيتحسب لوحده من لحظة الوقفة.</p>
+      </div>
+
+      <div id="reason-panel" class="reason-panel" hidden>
+        <div class="reason-head">
+          <h3>إيه سبب الوقفة؟</h3>
+          <button id="reason-cancel" class="link-btn" type="button">إلغاء</button>
+        </div>
+        <div id="reason-grid" class="reason-grid"></div>
+      </div>
+
+      <div id="op-live" class="live" hidden>
+        <div class="live-top">
+          <span id="live-machine" class="live-machine">الماكينة</span>
+          <span id="live-reason" class="reason-chip">كهربا</span>
+        </div>
+        <div id="live-clock" class="live-clock" dir="ltr">00:00:00</div>
+        <p id="live-since" class="live-since">واقفة من 11:04 ص</p>
+        <div id="live-cost" class="live-cost">التكلفة لحد دلوقتي: 0 جنيه</div>
+        <button id="btn-run" class="btn-amber btn-run" type="button">
+          <svg><use href="#i-check"/></svg> اشتغلت
+        </button>
+        <button id="live-fix" class="link-btn" type="button">غلطت في السبب</button>
+      </div>
+    </section>
+
+    <!-- لوحة صاحب الورشة -->
+    <section id="view-dashboard" class="view" hidden>
+      <div class="seg" id="period-seg" role="tablist">
+        <button class="seg-btn is-on" data-period="month" type="button">الشهر ده</button>
+        <button class="seg-btn" data-period="30" type="button">آخر 30 يوم</button>
+        <button class="seg-btn" data-period="7" type="button">آخر 7 أيام</button>
+      </div>
+
+      <div id="dash-empty" class="empty" hidden>
+        <svg class="empty-icon"><use href="#i-chart"/></svg>
+        <h3>لسه مفيش توقفات مسجلة</h3>
+        <p>أول ما العامل يسجّل وقفة، الأرقام هتظهر هنا لوحدها.</p>
+        <button class="btn-amber" data-goto="operator" type="button">روح لشاشة العامل</button>
+      </div>
+
+      <div id="dash-body">
+        <div class="kpis">
+          <div class="kpi">
+            <span class="kpi-label">ساعات التوقف</span>
+            <span id="kpi-hours" class="kpi-value">0</span>
+            <span class="kpi-unit">ساعة</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">التكلفة التقديرية</span>
+            <span id="kpi-cost" class="kpi-value">0</span>
+            <span class="kpi-unit">جنيه</span>
+          </div>
+          <div class="kpi kpi-wide">
+            <span class="kpi-label">أكبر سبب</span>
+            <span id="kpi-top" class="kpi-value kpi-value-sm">مفيش بيانات</span>
+            <span id="kpi-top-sub" class="kpi-unit">لسه</span>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="card-head">
+            <h3>الماكينات بالترتيب</h3>
+            <span class="card-sub">مرتبة بأكتر خسارة</span>
+          </div>
+          <div id="machine-rank" class="rank-list"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h3>توزيع الأسباب</h3>
+            <span id="reasons-total" class="card-sub"></span>
+          </div>
+          <div id="reason-bar" class="stack"></div>
+          <div id="reason-legend" class="legend"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h3>آخر 5 وقفات</h3>
+            <span class="card-sub">وقت، ماكينة، سبب</span>
+          </div>
+          <div id="recent-list" class="recent"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- التقرير الأسبوعي -->
+    <section id="view-report" class="view" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h3>آخر 7 أيام</h3>
+          <span id="report-range" class="card-sub"></span>
+        </div>
+        <div class="mini-grid">
+          <div class="mini"><span class="mini-label">التوقف</span><span id="rep-hours" class="mini-value">0 ساعة</span></div>
+          <div class="mini"><span class="mini-label">التكلفة</span><span id="rep-cost" class="mini-value">0 جنيه</span></div>
+          <div class="mini"><span class="mini-label">أكبر سبب</span><span id="rep-reason" class="mini-value">—</span></div>
+          <div class="mini"><span class="mini-label">أكتر ماكينة</span><span id="rep-machine" class="mini-value">—</span></div>
+        </div>
+        <p id="report-delta" class="report-delta"></p>
+      </div>
+
+      <section class="card">
+        <div class="card-head">
+          <h3>النص اللي هيتبعت</h3>
+          <span class="card-sub">جاهز للواتساب</span>
+        </div>
+        <pre id="report-text" class="report-text" dir="rtl"></pre>
+        <div class="report-actions">
+          <button id="btn-copy" class="btn-amber" type="button">
+            <svg><use href="#i-copy"/></svg> انسخ التقرير
+          </button>
+          <button id="btn-wa" class="btn-ghost" type="button">
+            <svg><use href="#i-wa"/></svg> واتساب
+          </button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab is-on" data-goto="operator" type="button">
+      <svg><use href="#i-stop"/></svg><span>العامل</span>
+    </button>
+    <button class="tab" data-goto="dashboard" type="button">
+      <svg><use href="#i-chart"/></svg><span>اللوحة</span>
+    </button>
+    <button class="tab" data-goto="report" type="button">
+      <svg><use href="#i-doc"/></svg><span>التقرير</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ===== الإعدادات ===== -->
+<div id="sheet" class="sheet-wrap" hidden>
+  <div class="sheet-backdrop" data-close-sheet></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="الإعدادات">
+    <div class="sheet-head">
+      <h3>الإعدادات</h3>
+      <button class="icon-btn" data-close-sheet type="button" aria-label="قفل">
+        <svg><use href="#i-back"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <div class="field">
+        <label for="set-ws">اسم الورشة</label>
+        <input id="set-ws" type="text" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label>الماكينات</label>
+          <span class="hint">سعر الساعة بالجنيه</span>
+        </div>
+        <div id="set-machines" class="machine-rows"></div>
+        <button id="set-add" class="btn-ghost" type="button">
+          <svg><use href="#i-plus"/></svg> ماكينة كمان
+        </button>
+      </div>
+
+      <div class="field">
+        <label>التطبيق</label>
+        <button id="btn-install" class="btn-ghost btn-block" type="button" hidden>
+          <svg><use href="#i-install"/></svg> ثبّت على الشاشة
+        </button>
+        <p class="hint hint-block">البيانات كلها على الموبايل ده. لو الموبايل ضاع، البيانات بتضيع معاه، فنزّل نسخة احتياطية كل فترة.</p>
+      </div>
+
+      <div class="field">
+        <label>النسخ الاحتياطي</label>
+        <div class="btn-row">
+          <button id="btn-export" class="btn-ghost" type="button"><svg><use href="#i-download"/></svg> نزّل نسخة</button>
+          <button id="btn-import" class="btn-ghost" type="button"><svg><use href="#i-upload"/></svg> استورد نسخة</button>
+        </div>
+        <input id="file-import" type="file" accept="application/json,.json" hidden>
+      </div>
+
+      <div class="field">
+        <label class="danger-label">منطقة خطر</label>
+        <button id="btn-reset" class="btn-danger btn-block" type="button">
+          <svg><use href="#i-trash"/></svg> امسح كل البيانات
+        </button>
+      </div>
+
+      <p class="sheet-foot">وقفة · نسخة 1.0</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== نافذة تأكيد الوقفة الطويلة ===== -->
+<div id="modal" class="modal-wrap" hidden>
+  <div class="modal">
+    <h3>لسه واقفة؟</h3>
+    <p id="modal-text">الماكينة واقفة من أكتر من 3 ساعات. لو خلصت من وقت، اقفل الوقفة عند وقتها الصح.</p>
+    <div class="modal-actions">
+      <button id="modal-still" class="btn-ghost" type="button">لسه واقفة</button>
+      <button id="modal-done" class="btn-amber" type="button">خلّصها دلوقتي</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="./app.js"></script>
+</body>
+</html>
